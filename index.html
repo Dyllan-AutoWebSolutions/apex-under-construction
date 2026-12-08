@@ -23,7 +23,8 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/apex-mk2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/holding-bg-1920.webp" imagesrcset="assets/holding-bg-768.webp 768w, assets/holding-bg-1280.webp 1280w, assets/holding-bg-1920.webp 1920w" imagesizes="(max-aspect-ratio: 1/1) 180vh, 100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="(orientation: portrait)" imagesrcset="assets/holding-bg-p-540.avif 540w, assets/holding-bg-p-810.avif 810w, assets/holding-bg-p-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="(orientation: landscape)" imagesrcset="assets/holding-bg-960.avif 960w, assets/holding-bg-1440.avif 1440w, assets/holding-bg-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">
 <style>
 /* Apex Mk2 (Jeremy Nelson, 1001Fonts Free For Commercial Use: web embedding allowed, file unmodified) + Barlow (SIL OFL) */
 @font-face { font-family: 'Apex Mk2'; font-weight: 100 900; font-display: swap; src: url(fonts/apex-mk2.woff2) format('woff2'); }
@@ -31,7 +32,6 @@
 @font-face { font-family: 'Barlow'; font-weight: 700; font-display: swap; src: url(fonts/barlow-700-latin.woff2) format('woff2'); }
 :root { --navy: #011E52; --navy-dark: #00143A; --yellow: #FEB501; --on-navy: #E6EBF3; --muted: #9FB0C9; }
 *, *::before, *::after { box-sizing: border-box; }
-html, body { height: 100%; }
 body { margin: 0; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; font-family: 'Barlow', system-ui, sans-serif; color: #fff; background: var(--navy-dark); -webkit-text-size-adjust: 100%; }
 a { color: inherit; }
 .top { position: relative; z-index: 2; background: #fff; }
@@ -40,8 +40,10 @@ a { color: inherit; }
 .top img { display: block; width: 210px; height: auto; }
 .top-tel { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 17px; color: var(--navy); text-decoration: none; white-space: nowrap; }
 .top-tel:hover { color: var(--navy-dark); text-decoration: underline; text-underline-offset: 3px; }
-.hero { position: relative; flex: 1; display: flex; align-items: center; overflow: hidden; }
+.hero { position: relative; flex: 1 0 auto; display: flex; align-items: center; overflow: hidden; background: #1d3f6b url("data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASoYAA0APu1krU6ppaSiMAgBMB2JZACdMoR3JoADqscNa4maiHpAAN4xScx3fuspM67oUzyLeWwpzGmujlpauIo7VSdUXjy2+pRgmjcm/Pxz6DGnS6zdOTUQXJZDiqEA/z6UZgAA") 70% 60% / cover no-repeat; }
+.hero picture { position: absolute; inset: 0; }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; }
+@media (orientation: portrait) { .hero { background-image: url("data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoQABwAPu1iqU2ppaQiMAgBMB2JbACdMoAC+O3pkzQZL47G7CLAAPHI6K40Id0KZDSPflzh+lN9gFq5PYKM6/hroS9efAO94SW48fY/7gNAQ6Oc119oQrgdiS4igif67KLHtT/wUK9bD7d2wmmdJHzjCWD+LGIn8BlSUv4NbOFvAwr6ShoAAA=="); background-position: center; } .hero-img { object-position: center; } }
 .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(1,30,82,.9) 0%, rgba(1,30,82,.72) 34%, rgba(1,30,82,0) 66%); }
 .hero .wrap { position: relative; padding-top: 64px; padding-bottom: 64px; }
 .copy { max-width: 600px; display: flex; flex-direction: column; gap: 22px; }
@@ -63,7 +65,6 @@ h1 .y { color: var(--yellow); }
   .top-tel { width: 44px; justify-content: center; border-radius: 50%; background: var(--navy); color: #fff; }
   .top-tel:hover { color: #fff; }
   .hero { align-items: flex-end; }
-  .hero-img { object-position: 74% 50%; }
   .shade { background: linear-gradient(0deg, rgba(1,30,82,.86) 0%, rgba(1,30,82,.62) 34%, rgba(1,30,82,.18) 58%, rgba(1,30,82,0) 72%); }
   h1 { text-shadow: 0 2px 16px rgba(0,20,58,.85); }
   .lead, .ask, .call { text-shadow: 0 1px 10px rgba(0,20,58,.95), 0 0 2px rgba(0,20,58,.6); }
@@ -72,6 +73,22 @@ h1 .y { color: var(--yellow); }
   .lead { font-size: 17px; }
   .ask { font-size: 17px; }
   .btn { align-self: stretch; min-height: 56px; font-size: 18px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .top-in { padding-top: 6px; padding-bottom: 6px; }
+  .top img { width: 140px; }
+  .hero { align-items: center; }
+  .shade { background: linear-gradient(90deg, rgba(1,30,82,.9) 0%, rgba(1,30,82,.74) 42%, rgba(1,30,82,.2) 72%, rgba(1,30,82,0) 88%); }
+  .hero .wrap { padding-top: 16px; padding-bottom: 20px; }
+  .copy { gap: 12px; max-width: 520px; }
+  .btn { align-self: flex-start; }
+  h1 { font-size: 28px; }
+  .lead { font-size: 16px; }
+  .ask { margin: 4px 0 -4px; font-size: 16px; }
+  .btn { min-height: 50px; padding: 0 26px; font-size: 17px; }
+  .call { margin: -2px 0 0; font-size: 15px; }
+  .foot { font-size: 13px; }
+  .foot .wrap { padding-top: 10px; padding-bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
 </style>
@@ -108,7 +125,12 @@ h1 .y { color: var(--yellow); }
 </header>
 
 <main class="hero">
-  <img class="hero-img" src="assets/holding-bg-1920.webp" srcset="assets/holding-bg-768.webp 768w, assets/holding-bg-1280.webp 1280w, assets/holding-bg-1920.webp 1920w" sizes="(max-aspect-ratio: 1/1) 180vh, 100vw" width="1920" height="1072" alt="" fetchpriority="high">
+  <picture>
+    <source media="(orientation: portrait)" type="image/avif" srcset="assets/holding-bg-p-540.avif 540w, assets/holding-bg-p-810.avif 810w, assets/holding-bg-p-1080.avif 1080w" sizes="100vw">
+    <source media="(orientation: portrait)" type="image/webp" srcset="assets/holding-bg-p-540.webp 540w, assets/holding-bg-p-810.webp 810w, assets/holding-bg-p-1080.webp 1080w" sizes="100vw">
+    <source type="image/avif" srcset="assets/holding-bg-960.avif 960w, assets/holding-bg-1440.avif 1440w, assets/holding-bg-1920.avif 1920w" sizes="100vw">
+    <img class="hero-img" src="assets/holding-bg-1440.webp" srcset="assets/holding-bg-960.webp 960w, assets/holding-bg-1440.webp 1440w, assets/holding-bg-1920.webp 1920w" sizes="100vw" width="1920" height="1072" alt="" fetchpriority="high" decoding="async">
+  </picture>
   <div class="shade"></div>
   <div class="wrap">
     <div class="copy">
