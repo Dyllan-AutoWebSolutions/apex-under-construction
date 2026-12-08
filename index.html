@@ -90,7 +90,39 @@ h1 .y { color: var(--yellow); }
   .foot { font-size: 13px; }
   .foot .wrap { padding-top: 10px; padding-bottom: 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+/* WhatsApp choice popup */
+.wa-dlg { width: min(460px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: 8px; background: #fff; color: var(--navy); box-shadow: 0 24px 60px -12px rgba(0,0,0,.6); }
+.wa-dlg::backdrop { background: rgba(0,20,58,.74); }
+.wa-in { padding: 24px; }
+.wa-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.wa-dlg h2 { margin: 0; font: 400 28px/1.1 'Apex Mk2', 'Barlow', sans-serif; }
+.wa-sub { margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #4A5A73; }
+.wa-x { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -10px -10px 0 0; border: 0; border-radius: 50%; background: transparent; color: var(--navy); cursor: pointer; }
+.wa-x:hover { background: #EEF1F6; }
+.wa-opts { display: grid; gap: 12px; }
+.wa-opt { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; border: 2px solid #D6DDE8; border-radius: 6px; color: var(--navy); text-decoration: none; transition: border-color .2s, background-color .2s; }
+.wa-opt:hover { border-color: var(--yellow); background: #FFF8E6; }
+.wa-opt:focus-visible, .wa-x:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.wa-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--yellow); }
+.wa-txt strong { display: block; font-size: 18px; line-height: 1.2; }
+.wa-txt small { display: block; margin-top: 3px; font-size: 15px; line-height: 1.35; color: #4A5A73; }
+.wa-go { flex: none; margin-left: auto; color: #7A8AA3; }
+@media (max-width: 720px) {
+  .wa-dlg { width: 100%; max-width: 100%; max-height: 100%; margin: auto 0 0; border-radius: 14px 14px 0 0; }
+  .wa-in { padding: 22px 16px calc(20px + env(safe-area-inset-bottom)); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .wa-dlg { width: min(560px, calc(100% - 32px)); max-height: calc(100% - 16px); margin: auto; border-radius: 8px; }
+  .wa-in { padding: 16px 20px; }
+  .wa-head { margin-bottom: 12px; }
+  .wa-dlg h2 { font-size: 24px; }
+  .wa-sub { margin-top: 4px; font-size: 15px; }
+  .wa-opts { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wa-opt { min-height: 68px; padding: 10px 12px; gap: 10px; }
+  .wa-ico { width: 40px; height: 40px; }
+  .wa-go { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .wa-opt { transition: none; } .btn:hover { transform: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -137,7 +169,7 @@ h1 .y { color: var(--yellow); }
       <h1>Our New Website Is <span class="y">Under Construction.</span></h1>
       <p class="lead">26 years of demolition, ground works, concrete, plumbing, irrigation and marine works across the Western Cape.</p>
       <p class="ask">Need something from Apex right now? Send us a message.</p>
-      <a class="btn" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20the%20Apex%20website.%20I%27d%20like%20a%20quote%20or%20more%20information%20about%20your%20services." target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.44 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.3l5.69-1.49a11.34 11.34 0 0 0 5.78 1.47h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04z"/></svg>WhatsApp Apex</a>
+      <a class="btn" id="wa-btn" aria-haspopup="dialog" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20the%20Apex%20website.%20I%27d%20like%20a%20quote%20or%20more%20information%20about%20your%20services." target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.44 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.3l5.69-1.49a11.34 11.34 0 0 0 5.78 1.47h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04z"/></svg>WhatsApp Apex</a>
       <p class="call">or call <a href="tel:+27753147597">075 314 7597</a></p>
     </div>
   </div>
@@ -149,6 +181,40 @@ h1 .y { color: var(--yellow); }
     <span>4 Barlinka Street, De Doorns, Western Cape</span>
   </div>
 </footer>
+
+<dialog class="wa-dlg" id="wa-dlg" aria-labelledby="wa-title">
+  <div class="wa-in">
+    <div class="wa-head">
+      <div>
+        <h2 id="wa-title">How Can We Help?</h2>
+        <p class="wa-sub">Pick one and WhatsApp opens with a message ready to send.</p>
+      </div>
+      <button class="wa-x" type="button" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="wa-opts">
+      <a class="wa-opt" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20the%20Apex%20website.%20I%27d%20like%20a%20quote%20for%20a%20job.%20Here%20are%20the%20details%3A" target="_blank" rel="noopener">
+        <span class="wa-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+        <span class="wa-txt"><strong>I need a quote</strong><small>Tell us about your job and we'll price it.</small></span>
+        <svg class="wa-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      <a class="wa-opt" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20the%20Apex%20website.%20I%27d%20like%20more%20information%20about%20your%20services." target="_blank" rel="noopener">
+        <span class="wa-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+        <span class="wa-txt"><strong>I'd like more information</strong><small>Ask about our services, areas or past work.</small></span>
+        <svg class="wa-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+    </div>
+  </div>
+</dialog>
+<script>
+(function () {
+  var btn = document.getElementById('wa-btn'), dlg = document.getElementById('wa-dlg');
+  if (!btn || !dlg || typeof dlg.showModal !== 'function') return; /* old browsers keep the single WhatsApp link */
+  btn.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+  dlg.querySelector('.wa-x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.querySelectorAll('.wa-opt').forEach(function (a) { a.addEventListener('click', function () { dlg.close(); }); });
+})();
+</script>
 
 </body>
 </html>
