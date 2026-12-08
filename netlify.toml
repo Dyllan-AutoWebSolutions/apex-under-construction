@@ -1,0 +1,17 @@
+# Apex holding page (pre-launch). Publish directory = repo root, no build command.
+
+# Any other path (old links, typos) shows the holding page instead of a 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
